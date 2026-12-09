@@ -1,10 +1,21 @@
 import "./App.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Search from "./pages/Search";
 import MyReads from "./pages/MyReads";
+import * as BooksAPI from "./BooksAPI";
 
 function App() {
   const [showSearchPage, setShowSearchpage] = useState(false);
+  const [allBooks, setAllBooks] = useState([]);
+
+  useEffect(() => {
+    const getBooks = async () => {
+      const res = await BooksAPI.getAll();
+      setAllBooks(res);
+    };
+
+    getBooks();
+  }, []);
 
   return (
     <div className="app">
