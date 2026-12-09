@@ -1,4 +1,4 @@
-import BookShelfChanger from "./BookSelfChanger";
+import BookShelfChanger from "./BookShelfChanger";
 
 const Book = () => {
   return (
