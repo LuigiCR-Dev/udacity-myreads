@@ -1,4 +1,4 @@
-const BookShelfChanger = () => {
+const BookShelfChanger = ({ shelft }) => {
   return (
     <div className="book-shelf-changer">
       <select>

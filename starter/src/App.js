@@ -27,6 +27,7 @@ function App() {
         />
       ) : (
         <MyReads
+          books={allBooks}
           onSearchClick={() => {
             setShowSearchpage(true);
           }}
