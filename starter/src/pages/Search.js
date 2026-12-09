@@ -13,14 +13,13 @@ const Search = ({ onBackClick }) => {
       const res = await BooksAPI.search(query);
       setSearchResults(res);
     };
+
     if (query.trim().length > 2) {
       searchBooks();
     } else {
       setSearchResults([]);
     }
   }, [query]);
-
-  console.log("Search", searchResults);
 
   return (
     <>
