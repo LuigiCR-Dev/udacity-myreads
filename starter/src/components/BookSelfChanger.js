@@ -1,4 +1,4 @@
-const BookShelfChanger = () => {
+const BookSelfChanger = () => {
   return (
     <div className="book-shelf-changer">
       <select>
@@ -14,4 +14,4 @@ const BookShelfChanger = () => {
   );
 };
 
-export default BookShelfChanger;
+export default BookSelfChanger;

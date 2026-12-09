@@ -1,7 +1,7 @@
 import "./App.css";
 import { useState } from "react";
-import Search from "./dashboards/Search";
-import MyReads from "./dashboards/MyReads";
+import Search from "./pages/Search";
+import MyReads from "./pages/MyReads";
 
 function App() {
   const [showSearchPage, setShowSearchpage] = useState(false);
@@ -11,13 +11,13 @@ function App() {
       {showSearchPage ? (
         <Search
           onBackClick={() => {
-            setShowSearchpage(!showSearchPage);
+            setShowSearchpage(false);
           }}
         />
       ) : (
         <MyReads
           onSearchClick={() => {
-            setShowSearchpage(!showSearchPage);
+            setShowSearchpage(true);
           }}
         />
       )}
