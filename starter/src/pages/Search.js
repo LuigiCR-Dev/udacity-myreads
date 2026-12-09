@@ -5,7 +5,7 @@ import SearchForm from "../components/SearchForm";
 import * as BooksAPI from "../BooksAPI";
 
 const Search = ({ onBackClick }) => {
-  const [query, setQuery] = useState("Fitness");
+  const [query, setQuery] = useState("xyz");
   const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
@@ -13,8 +13,14 @@ const Search = ({ onBackClick }) => {
       const res = await BooksAPI.search(query);
       setSearchResults(res);
     };
-    searchBooks();
+    if (query.trim().length > 2) {
+      searchBooks();
+    } else {
+      setSearchResults([]);
+    }
   }, [query]);
+
+  console.log("Search", searchResults);
 
   return (
     <>
