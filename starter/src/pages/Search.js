@@ -23,11 +23,11 @@ const Search = ({ onBackClick }) => {
 
   return (
     <>
-      <Header title={"My Reads - Search"} />
+      <Header title="My Reads - Search" />
       <div className="search-books">
         <SearchForm onBackClick={onBackClick} />
         <div className="search-books-results">
-          <BookGrid />
+          <BookGrid books={searchResults} />
         </div>
       </div>
     </>

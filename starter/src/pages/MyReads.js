@@ -4,12 +4,10 @@ import Header from "../components/Header";
 const MyReads = ({ books, onSearchClick }) => {
   return (
     <div className="list-books">
-      <Header title={"My Reads"} />
+      <Header title="My Reads" />
       <div className="list-books-content">
         <div>
           <BookShelf title={"All books"} books={books} />
-          {/* <BookShelf />
-          <BookShelf /> */}
         </div>
       </div>
       <div className="open-search">
