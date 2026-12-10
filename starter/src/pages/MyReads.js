@@ -2,12 +2,15 @@ import BookShelf from "../components/BookShelf";
 import Header from "../components/Header";
 
 const MyReads = ({ books, onSearchClick }) => {
+  const groupedByShelf = Object.groupBy(books, (item) => item.shelf);
   return (
     <div className="list-books">
       <Header title="My Reads" />
       <div className="list-books-content">
         <div>
-          <BookShelf title={"All books"} books={books} />
+          {Object.entries(groupedByShelf).map(([shelf, item]) => (
+            <BookShelf key={shelf} title={shelf} books={item} />
+          ))}
         </div>
       </div>
       <div className="open-search">

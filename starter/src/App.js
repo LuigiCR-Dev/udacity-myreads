@@ -21,6 +21,7 @@ function App() {
     <div className="app">
       {showSearchPage ? (
         <Search
+          books={allBooks}
           onBackClick={() => {
             setShowSearchpage(false);
           }}

@@ -4,14 +4,23 @@ import Header from "../components/Header";
 import SearchForm from "../components/SearchForm";
 import * as BooksAPI from "../BooksAPI";
 
-const Search = ({ onBackClick }) => {
-  const [query, setQuery] = useState("Fitness");
+const Search = ({ books, onBackClick }) => {
+  const [query, setQuery] = useState("Finance");
   const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
     const searchBooks = async () => {
       const res = await BooksAPI.search(query);
-      setSearchResults(res);
+      const resultsWithShelf = res.map((item) => {
+        const merged = books.find((b) => {
+          return b.id === item.id;
+        });
+        return {
+          ...item,
+          shelf: merged?.shelf ? merged.shelf : "none",
+        };
+      });
+      setSearchResults(resultsWithShelf);
     };
 
     if (query.trim().length > 2) {
