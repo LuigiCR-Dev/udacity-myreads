@@ -1,3 +1,5 @@
+import { SHELVES } from "../utils/utils";
+
 const BookShelfChanger = ({ shelf }) => {
   return (
     <div className="book-shelf-changer">
@@ -5,9 +7,11 @@ const BookShelfChanger = ({ shelf }) => {
         <option value="none" disabled>
           Move to...
         </option>
-        <option value="currentlyReading">Currently Reading</option>
-        <option value="wantToRead">Want to Read</option>
-        <option value="read">Read</option>
+        {SHELVES.map((shelf) => (
+          <option key={shelf.id} value={shelf.id}>
+            {shelf.title}
+          </option>
+        ))}
         <option value="none">None</option>
       </select>
     </div>

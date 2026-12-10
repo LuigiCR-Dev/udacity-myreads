@@ -8,19 +8,20 @@ const Search = ({ books, onBackClick }) => {
   const [query, setQuery] = useState("Finance");
   const [searchResults, setSearchResults] = useState([]);
 
+  const resultsWithShelf = searchResults.map((item) => {
+    const bookInLibrary = books.find((b) => {
+      return b.id === item.id;
+    });
+    return {
+      ...item,
+      shelf: bookInLibrary?.shelf || "none",
+    };
+  });
+
   useEffect(() => {
     const searchBooks = async () => {
       const res = await BooksAPI.search(query);
-      const resultsWithShelf = res.map((item) => {
-        const merged = books.find((b) => {
-          return b.id === item.id;
-        });
-        return {
-          ...item,
-          shelf: merged?.shelf ? merged.shelf : "none",
-        };
-      });
-      setSearchResults(resultsWithShelf);
+      setSearchResults(res);
     };
 
     if (query.trim().length > 2) {
@@ -36,7 +37,7 @@ const Search = ({ books, onBackClick }) => {
       <div className="search-books">
         <SearchForm onBackClick={onBackClick} />
         <div className="search-books-results">
-          <BookGrid books={searchResults} />
+          <BookGrid books={resultsWithShelf} />
         </div>
       </div>
     </>
