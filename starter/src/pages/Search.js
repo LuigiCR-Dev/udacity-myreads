@@ -23,9 +23,11 @@ const Search = ({ books, onBackClick, updateBook }) => {
   };
 
   useEffect(() => {
+    let ignore = false;
+
     const searchBooks = async () => {
       const res = await BooksAPI.search(query);
-      setSearchResults(res);
+      if (!ignore) setSearchResults(res);
     };
 
     if (query.trim().length > 2) {
@@ -33,6 +35,10 @@ const Search = ({ books, onBackClick, updateBook }) => {
     } else {
       setSearchResults([]);
     }
+
+    return () => {
+      ignore = true;
+    };
   }, [query]);
 
   return (
