@@ -17,6 +17,12 @@ body,
   padding: 10px 0;
   background: #2e7c31;
   text-align: center;
+
+  position: sticky;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 5;
 }
 .list-books-title h1 {
   font-weight: 400;
@@ -25,7 +31,7 @@ body,
 }
 
 .list-books-content {
-  padding: 0 0 80px;
+  padding: 0 0 150px;
   flex: 1;
 }
 

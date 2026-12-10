@@ -13,18 +13,29 @@ function App() {
     setAllBooks(res);
   };
 
-  const addBook = async (book, shelf) => {
-    updateBook(book, shelf);
-    getBooks();
-  };
-
   const updateBook = async (book, shelf) => {
     await BooksAPI.update(book, shelf);
-    const updatedAllBooks = allBooks.map((b) =>
-      b.id === book.id ? { ...b, shelf: shelf } : b,
-    );
 
-    setAllBooks(updatedAllBooks);
+    setAllBooks((prev) => {
+      if (shelf === "none") {
+        return prev.filter((b) => b.id !== book.id);
+      }
+
+      const isInLibrary = prev.some((b) => b.id === book.id);
+
+      if (isInLibrary) {
+        return prev.map((b) => {
+          return b.id === book.id
+            ? {
+                ...b,
+                shelf,
+              }
+            : b;
+        });
+      }
+
+      return [...prev, { ...book, shelf }];
+    });
   };
 
   useEffect(() => {
@@ -39,7 +50,7 @@ function App() {
           onBackClick={() => {
             setShowSearchpage(false);
           }}
-          updateBook={addBook}
+          updateBook={updateBook}
         />
       ) : (
         <MyReads
