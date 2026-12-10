@@ -1,6 +1,10 @@
 import BookShelfChanger from "./BookShelfChanger";
 
-const Book = ({ book }) => {
+const Book = ({ book, updateBook }) => {
+  const updateBookShelf = (shelfId) => {
+    updateBook(book, shelfId);
+  };
+
   return (
     <div className="book">
       <div className="book-top">
@@ -13,7 +17,7 @@ const Book = ({ book }) => {
               book.imageLinks && `url("${book.imageLinks.thumbnail}")`,
           }}
         ></div>
-        <BookShelfChanger shelf={book.shelf} />
+        <BookShelfChanger shelf={book.shelf} changeShelf={updateBookShelf} />
       </div>
       <div className="book-title">{book.title}</div>
       {book.authors?.map((author) => (

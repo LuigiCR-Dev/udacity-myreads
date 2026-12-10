@@ -1,9 +1,14 @@
 import { SHELVES } from "../utils/utils";
 
-const BookShelfChanger = ({ shelf }) => {
+const BookShelfChanger = ({ shelf, changeShelf }) => {
+  const onChange = (event) => {
+    event.preventDefault();
+    changeShelf(event.target.value);
+  };
+
   return (
     <div className="book-shelf-changer">
-      <select value={shelf}>
+      <select value={shelf} onChange={onChange}>
         <option value="none" disabled>
           Move to...
         </option>

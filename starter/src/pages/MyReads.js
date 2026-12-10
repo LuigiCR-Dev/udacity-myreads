@@ -2,7 +2,7 @@ import BookShelf from "../components/BookShelf";
 import Header from "../components/Header";
 import { SHELVES } from "../utils/utils";
 
-const MyReads = ({ books, onSearchClick }) => {
+const MyReads = ({ books, onSearchClick, updateBook }) => {
   const groupedByShelf = (shelfId) => {
     return books.filter((b) => b.shelf === shelfId);
   };
@@ -16,6 +16,7 @@ const MyReads = ({ books, onSearchClick }) => {
               key={shelf.id}
               title={shelf.title}
               books={groupedByShelf(shelf.id)}
+              updateBook={updateBook}
             />
           ))}
         </div>

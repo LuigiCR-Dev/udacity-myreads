@@ -4,8 +4,8 @@ import Header from "../components/Header";
 import SearchForm from "../components/SearchForm";
 import * as BooksAPI from "../BooksAPI";
 
-const Search = ({ books, onBackClick }) => {
-  const [query, setQuery] = useState("Finance");
+const Search = ({ books, onBackClick, updateBook }) => {
+  const [query, setQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
 
   const resultsWithShelf = searchResults.map((item) => {
@@ -17,6 +17,10 @@ const Search = ({ books, onBackClick }) => {
       shelf: bookInLibrary?.shelf || "none",
     };
   });
+
+  const updateQuery = (queryString) => {
+    setQuery(queryString);
+  };
 
   useEffect(() => {
     const searchBooks = async () => {
@@ -35,9 +39,13 @@ const Search = ({ books, onBackClick }) => {
     <>
       <Header title="My Reads - Search" />
       <div className="search-books">
-        <SearchForm onBackClick={onBackClick} />
+        <SearchForm
+          onBackClick={onBackClick}
+          query={query}
+          updateQuery={updateQuery}
+        />
         <div className="search-books-results">
-          <BookGrid books={resultsWithShelf} />
+          <BookGrid books={resultsWithShelf} updateBook={updateBook} />
         </div>
       </div>
     </>

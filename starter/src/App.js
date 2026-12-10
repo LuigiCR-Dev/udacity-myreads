@@ -8,12 +8,26 @@ function App() {
   const [showSearchPage, setShowSearchpage] = useState(false);
   const [allBooks, setAllBooks] = useState([]);
 
-  useEffect(() => {
-    const getBooks = async () => {
-      const res = await BooksAPI.getAll();
-      setAllBooks(res);
-    };
+  const getBooks = async () => {
+    const res = await BooksAPI.getAll();
+    setAllBooks(res);
+  };
 
+  const addBook = async (book, shelf) => {
+    updateBook(book, shelf);
+    getBooks();
+  };
+
+  const updateBook = async (book, shelf) => {
+    await BooksAPI.update(book, shelf);
+    const updatedAllBooks = allBooks.map((b) =>
+      b.id === book.id ? { ...b, shelf: shelf } : b,
+    );
+
+    setAllBooks(updatedAllBooks);
+  };
+
+  useEffect(() => {
     getBooks();
   }, []);
 
@@ -25,6 +39,7 @@ function App() {
           onBackClick={() => {
             setShowSearchpage(false);
           }}
+          updateBook={addBook}
         />
       ) : (
         <MyReads
@@ -32,6 +47,7 @@ function App() {
           onSearchClick={() => {
             setShowSearchpage(true);
           }}
+          updateBook={updateBook}
         />
       )}
     </div>
