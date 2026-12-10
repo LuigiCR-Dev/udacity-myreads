@@ -1,8 +1,7 @@
 const BookShelfChanger = ({ shelf }) => {
-  console.log("shelf", shelf);
   return (
     <div className="book-shelf-changer">
-      <select defaultValue={shelf}>
+      <select value={shelf}>
         <option value="none" disabled>
           Move to...
         </option>

@@ -5,7 +5,7 @@ import SearchForm from "../components/SearchForm";
 import * as BooksAPI from "../BooksAPI";
 
 const Search = ({ onBackClick }) => {
-  const [query, setQuery] = useState("xyz");
+  const [query, setQuery] = useState("Fitness");
   const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
