@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import SearchForm from "../components/SearchForm";
 import * as BooksAPI from "../BooksAPI";
 
-const Search = ({ books, onBackClick, updateBook }) => {
+const Search = ({ books, updateBook }) => {
   const [query, setQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
 
@@ -45,11 +45,7 @@ const Search = ({ books, onBackClick, updateBook }) => {
     <>
       <Header title="My Reads - Search" />
       <div className="search-books">
-        <SearchForm
-          onBackClick={onBackClick}
-          query={query}
-          updateQuery={updateQuery}
-        />
+        <SearchForm query={query} updateQuery={updateQuery} />
         <div className="search-books-results">
           <BookGrid books={resultsWithShelf} updateBook={updateBook} />
         </div>

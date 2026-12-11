@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import Search from "./pages/Search";
 import MyReads from "./pages/MyReads";
 import * as BooksAPI from "./BooksAPI";
+import { Route, Routes } from "react-router-dom";
 
 function App() {
-  const [showSearchPage, setShowSearchpage] = useState(false);
   const [allBooks, setAllBooks] = useState([]);
 
   const getBooks = async () => {
@@ -43,25 +43,17 @@ function App() {
   }, []);
 
   return (
-    <div className="app">
-      {showSearchPage ? (
-        <Search
-          books={allBooks}
-          onBackClick={() => {
-            setShowSearchpage(false);
-          }}
-          updateBook={updateBook}
-        />
-      ) : (
-        <MyReads
-          books={allBooks}
-          onSearchClick={() => {
-            setShowSearchpage(true);
-          }}
-          updateBook={updateBook}
-        />
-      )}
-    </div>
+    <Routes>
+      <Route
+        exact
+        path="/"
+        element={<MyReads books={allBooks} updateBook={updateBook} />}
+      />
+      <Route
+        path="/search"
+        element={<Search books={allBooks} updateBook={updateBook} />}
+      ></Route>
+    </Routes>
   );
 }
 

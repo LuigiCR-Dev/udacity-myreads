@@ -1,8 +1,9 @@
+import { Link } from "react-router-dom";
 import BookShelf from "../components/BookShelf";
 import Header from "../components/Header";
 import { SHELVES } from "../utils/utils";
 
-const MyReads = ({ books, onSearchClick, updateBook }) => {
+const MyReads = ({ books, updateBook }) => {
   const groupedByShelf = (shelfId) => {
     return books.filter((b) => b.shelf === shelfId);
   };
@@ -22,7 +23,7 @@ const MyReads = ({ books, onSearchClick, updateBook }) => {
         </div>
       </div>
       <div className="open-search">
-        <a onClick={onSearchClick}>Add a book</a>
+        <Link to="/search">Add a book</Link>
       </div>
     </div>
   );

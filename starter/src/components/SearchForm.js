@@ -1,11 +1,12 @@
+import { Link } from "react-router-dom";
 import SearchInput from "./SearchInput";
 
-const SearchForm = ({ onBackClick, query, updateQuery }) => {
+const SearchForm = ({ query, updateQuery }) => {
   return (
     <div className="search-books-bar">
-      <a className="close-search" onClick={onBackClick}>
+      <Link to="/" className="close-search">
         Close
-      </a>
+      </Link>
       <SearchInput query={query} updateQuery={updateQuery} />
     </div>
   );
