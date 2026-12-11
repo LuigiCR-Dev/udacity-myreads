@@ -45,14 +45,13 @@ function App() {
   return (
     <Routes>
       <Route
-        exact
         path="/"
         element={<MyReads books={allBooks} updateBook={updateBook} />}
       />
       <Route
         path="/search"
         element={<Search books={allBooks} updateBook={updateBook} />}
-      ></Route>
+      />
     </Routes>
   );
 }

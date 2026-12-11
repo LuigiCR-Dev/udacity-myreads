@@ -1,6 +1,5 @@
 const SearchInput = ({ query, updateQuery }) => {
   const onChange = (event) => {
-    event.preventDefault();
     updateQuery(event.target.value);
   };
 

@@ -2,7 +2,6 @@ import { SHELVES } from "../utils/utils";
 
 const BookShelfChanger = ({ shelf, changeShelf }) => {
   const onChange = (event) => {
-    event.preventDefault();
     changeShelf(event.target.value);
   };
 
@@ -12,9 +11,9 @@ const BookShelfChanger = ({ shelf, changeShelf }) => {
         <option value="none" disabled>
           Move to...
         </option>
-        {SHELVES.map((shelf) => (
-          <option key={shelf.id} value={shelf.id}>
-            {shelf.title}
+        {SHELVES.map((s) => (
+          <option key={s.id} value={s.id}>
+            {s.title}
           </option>
         ))}
         <option value="none">None</option>
