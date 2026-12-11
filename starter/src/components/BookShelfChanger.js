@@ -8,7 +8,7 @@ const BookShelfChanger = ({ shelf, changeShelf }) => {
   return (
     <div className="book-shelf-changer">
       <select value={shelf} onChange={onChange}>
-        <option value="none" disabled>
+        <option value="move" disabled>
           Move to...
         </option>
         {SHELVES.map((s) => (
